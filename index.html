@@ -164,7 +164,11 @@
     a.addEventListener('click', e => {
       if (used() >= 2) { e.preventDefault(); renderAttempts(); return; }
       localStorage.setItem(KEY, String(used() + 1));
-      renderAttempts();
+  const navEntry = performance.getEntriesByType('navigation')[0];
+  if (navEntry && navEntry.type === 'reload') {
+    localStorage.removeItem(KEY);
+  }
+  renderAttempts();
     });
   });
 
