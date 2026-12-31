@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>happynewyear — новый год</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #f4f1ff;
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(255, 214, 120, 0.18), transparent 55%),
+      radial-gradient(ellipse at 85% 15%, rgba(122, 92, 255, 0.28), transparent 50%),
+      linear-gradient(180deg, #0a1030 0%, #150f38 52%, #241039 100%);
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+  .stars, .snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+  .star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.4); } }
+  .flake {
+    position: absolute;
+    top: -4vh;
+    color: #fff;
+    opacity: .85;
+    animation: fall linear infinite;
+    text-shadow: 0 0 6px rgba(255,255,255,.6);
+  }
+  @keyframes fall { to { transform: translateY(110vh); } }
+
+  main {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 640px;
+    padding: 56px 22px 90px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: #d9c68a;
+    border: 1px solid rgba(217, 198, 138, .4);
+    border-radius: 999px;
+    padding: 8px 18px;
+    background: rgba(217, 198, 138, .08);
+    margin-bottom: 26px;
+  }
+  h1 {
+    font-family: 'Marck Script', cursive;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 8vw, 4rem);
+    line-height: 1.15;
+    color: #ffe9b0;
+    text-shadow: 0 2px 30px rgba(255, 200, 90, .35);
+    margin-bottom: 18px;
+  }
+  .lead {
+    font-size: clamp(1rem, 2.6vw, 1.12rem);
+    line-height: 1.65;
+    color: rgba(244, 241, 255, .88);
+    max-width: 480px;
+    margin-bottom: 8px;
+  }
+  .hint-line { color: #b9a8ff; font-weight: 600; }
+  .chances {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: .95rem;
+    font-weight: 600;
+    color: #ffd98a;
+    letter-spacing: .04em;
+  }
+
+  .diagonal {
+    position: relative;
+    width: min(100%, 380px);
+    height: 400px;
+    margin-top: 26px;
+  }
+  .diagonal a {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 148px;
+    padding: 14px 20px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: #2a1700;
+    font-weight: 700;
+    font-size: .98rem;
+    letter-spacing: .03em;
+    background: linear-gradient(160deg, #ffe6a3, #f2c15c 60%, #e0a83b);
+    box-shadow: 0 10px 28px rgba(242, 193, 92, .35), inset 0 1px 0 rgba(255,255,255,.55);
+    transition: transform .22s ease, box-shadow .22s ease;
+  }
+  .diagonal a:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 16px 34px rgba(242, 193, 92, .45), inset 0 1px 0 rgba(255,255,255,.55); }
+  .diagonal a:nth-child(1) { top: 0; left: 0; }
+  .diagonal a:nth-child(2) { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  .diagonal a:nth-child(2):hover { transform: translate(-50%, -50%) translateY(-4px) scale(1.04); }
+  .diagonal a:nth-child(3) { bottom: 0; right: 0; }
+  .diagonal::before {
+    content: "";
+    position: absolute;
+    top: 26px; left: 26px; right: 26px; bottom: 26px;
+    background-image: radial-gradient(circle, rgba(255,233,176,.55) 1.4px, transparent 1.6px);
+    background-size: 18px 18px;
+    transform: rotate(-45deg) scaleY(1.05);
+    transform-origin: center;
+    opacity: .5;
+    pointer-events: none;
+  }
+
+  footer { position: relative; z-index: 2; padding-bottom: 28px; color: rgba(244,241,255,.45); font-size: .8rem; letter-spacing: .08em; }
+</style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="snow" id="snow"></div>
+  <main>
+    <div class="badge">✦ &nbsp;новый год&nbsp; ✦</div>
+    <h1>привет!<br>поздравляю<br>с новым годом</h1>
+    <p class="lead">но, как вы и думаете, это не тот подарок, который я бы подарил...</p>
+    <p class="lead">поэтому <span class="hint-line">подсказка</span> будет в кнопках!<br>выберите одну из кнопок, в одной из них будет следующая подсказка</p>
+    <div class="chances">(у вас 2 попытки)</div>
+    <div class="diagonal">
+      <a href="https://astyaromir-rgb.github.io/error/">кнопка 1</a>
+      <a href="https://astyaromir-rgb.github.io/nothere/">кнопка 2</a>
+      <a href="https://astyaromir-rgb.github.io/yeshere/">кнопка 3</a>
+    </div>
+  </main>
+  <footer>happynewyear · 2026</footer>
+<script>
+  const stars = document.getElementById('stars');
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement('span');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top = Math.random() * 65 + 'vh';
+    s.style.animationDelay = (Math.random() * 4) + 's';
+    s.style.animationDuration = (2 + Math.random() * 4) + 's';
+    stars.appendChild(s);
+  }
+  const snow = document.getElementById('snow');
+  for (let i = 0; i < 40; i++) {
+    const f = document.createElement('span');
+    f.className = 'flake';
+    f.textContent = '❄';
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.fontSize = (10 + Math.random() * 14) + 'px';
+    f.style.opacity = (0.35 + Math.random() * 0.55).toFixed(2);
+    f.style.animationDuration = (7 + Math.random() * 10) + 's';
+    f.style.animationDelay = (-Math.random() * 14) + 's';
+    snow.appendChild(f);
+  }
+</script>
+</body>
+</html>
