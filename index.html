@@ -94,6 +94,8 @@
     letter-spacing: .04em;
   }
   .notice { margin-top: 14px; color: #ffb3c1; font-weight: 600; font-size: .95rem; }
+  .year { cursor: pointer; transition: color .2s ease, text-shadow .2s ease; }
+  .year:hover { color: #ffe9b0; text-shadow: 0 0 12px rgba(255, 233, 176, .6); }
   .diagonal.blocked { filter: grayscale(.7); opacity: .4; pointer-events: none; }
 
   .diagonal {
@@ -145,7 +147,7 @@
       <a href="https://astyaromir-rgb.github.io/yeshere/">кнопка 3</a>
     </div>
   </main>
-  <footer>happynewyear · 2026</footer>
+  <footer>happynewyear · <span id="year" class="year">2026</span></footer>
 <script>
   const KEY = 'ny_attempts';
   const used = () => parseInt(localStorage.getItem(KEY) || '0', 10);
@@ -159,18 +161,38 @@
     diagEl.classList.toggle('blocked', blocked);
     noticeEl.hidden = !blocked;
   }
-  renderAttempts();
-  diagEl.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', e => {
-      if (used() >= 2) { e.preventDefault(); renderAttempts(); return; }
-      localStorage.setItem(KEY, String(used() + 1));
   const navEntry = performance.getEntriesByType('navigation')[0];
   if (navEntry && navEntry.type === 'reload') {
     localStorage.removeItem(KEY);
   }
   renderAttempts();
+  diagEl.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', e => {
+      if (used() >= 2) { e.preventDefault(); renderAttempts(); return; }
+      localStorage.setItem(KEY, String(used() + 1));
+      renderAttempts();
     });
   });
+
+  const yearEl = document.getElementById('year');
+  if (yearEl) {
+    let clicks = 0;
+    let clickTimer = null;
+    yearEl.addEventListener('click', () => {
+      clicks++;
+      clearTimeout(clickTimer);
+      clickTimer = setTimeout(() => { clicks = 0; }, 700);
+      if (clicks >= 3) {
+        clicks = 0;
+        clearTimeout(clickTimer);
+        if (yearEl.textContent.trim() !== '2027') {
+          yearEl.textContent = '2027';
+        }
+        localStorage.removeItem(KEY);
+        renderAttempts();
+      }
+    });
+  }
 
   const stars = document.getElementById('stars');
   for (let i = 0; i < 70; i++) {
