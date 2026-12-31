@@ -93,6 +93,10 @@
     color: #ffd98a;
     letter-spacing: .04em;
   }
+  .reset-link { display: block; margin-top: 10px; font-size: .8rem; color: rgba(244,241,255,.5); text-decoration: underline; text-underline-offset: 3px; }
+  .reset-link:hover { color: #ffe9b0; }
+  .notice { margin-top: 14px; color: #ffb3c1; font-weight: 600; font-size: .95rem; }
+  .diagonal.blocked { filter: grayscale(.7); opacity: .4; pointer-events: none; }
 
   .diagonal {
     position: relative;
@@ -145,8 +149,12 @@
     <h1>привет!<br>поздравляю<br>с новым годом</h1>
     <p class="lead">но, как вы и думаете, это не тот подарок, который я бы подарил...</p>
     <p class="lead">поэтому <span class="hint-line">подсказка</span> будет в кнопках!<br>выберите одну из кнопок, в одной из них будет следующая подсказка</p>
-    <div class="chances">(у вас 2 попытки)</div>
-    <div class="diagonal">
+    <div class="chances">
+      <span id="attempts-left">осталось попыток: 2 из 2</span>
+      <a class="reset-link" id="reset" href="#">начать заново</a>
+    </div>
+    <p class="notice" id="notice" hidden>попыток больше нет — начните заново ниже</p>
+    <div class="diagonal" id="diagonal">
       <a href="https://astyaromir-rgb.github.io/error/">кнопка 1</a>
       <a href="https://astyaromir-rgb.github.io/nothere/">кнопка 2</a>
       <a href="https://astyaromir-rgb.github.io/yeshere/">кнопка 3</a>
@@ -154,6 +162,33 @@
   </main>
   <footer>happynewyear · 2026</footer>
 <script>
+  const KEY = 'ny_attempts';
+  const used = () => parseInt(localStorage.getItem(KEY) || '0', 10);
+  const leftEl = document.getElementById('attempts-left');
+  const noticeEl = document.getElementById('notice');
+  const diagEl = document.getElementById('diagonal');
+  const resetEl = document.getElementById('reset');
+  function renderAttempts() {
+    const left = Math.max(0, 2 - used());
+    leftEl.textContent = left > 0 ? 'осталось попыток: ' + left + ' из 2' : 'попыток больше нет';
+    const blocked = left === 0;
+    diagEl.classList.toggle('blocked', blocked);
+    noticeEl.hidden = !blocked;
+  }
+  renderAttempts();
+  diagEl.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', e => {
+      if (used() >= 2) { e.preventDefault(); renderAttempts(); return; }
+      localStorage.setItem(KEY, String(used() + 1));
+      renderAttempts();
+    });
+  });
+  resetEl.addEventListener('click', e => {
+    e.preventDefault();
+    localStorage.removeItem(KEY);
+    renderAttempts();
+  });
+
   const stars = document.getElementById('stars');
   for (let i = 0; i < 70; i++) {
     const s = document.createElement('span');
