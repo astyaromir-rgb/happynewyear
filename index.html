@@ -97,18 +97,19 @@
   .diagonal.blocked { filter: grayscale(.7); opacity: .4; pointer-events: none; }
 
   .diagonal {
-    position: relative;
-    width: min(100%, 380px);
-    height: 400px;
-    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 28px;
+    max-width: 560px;
   }
   .diagonal a {
-    position: absolute;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-width: 148px;
-    padding: 14px 20px;
+    padding: 15px 24px;
     border-radius: 16px;
     text-decoration: none;
     color: #2a1700;
@@ -120,21 +121,6 @@
     transition: transform .22s ease, box-shadow .22s ease;
   }
   .diagonal a:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 16px 34px rgba(242, 193, 92, .45), inset 0 1px 0 rgba(255,255,255,.55); }
-  .diagonal a:nth-child(1) { top: 0; left: 0; }
-  .diagonal a:nth-child(2) { top: 50%; left: 50%; transform: translate(-50%, -50%); }
-  .diagonal a:nth-child(2):hover { transform: translate(-50%, -50%) translateY(-4px) scale(1.04); }
-  .diagonal a:nth-child(3) { bottom: 0; right: 0; }
-  .diagonal::before {
-    content: "";
-    position: absolute;
-    top: 26px; left: 26px; right: 26px; bottom: 26px;
-    background-image: radial-gradient(circle, rgba(255,233,176,.55) 1.4px, transparent 1.6px);
-    background-size: 18px 18px;
-    transform: rotate(-45deg) scaleY(1.05);
-    transform-origin: center;
-    opacity: .5;
-    pointer-events: none;
-  }
 
   footer { position: relative; z-index: 2; padding-bottom: 28px; color: rgba(244,241,255,.45); font-size: .8rem; letter-spacing: .08em; }
 </style>
