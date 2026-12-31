@@ -98,18 +98,20 @@
 
   .diagonal {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: center;
-    gap: 14px;
+    gap: 10px;
     margin-top: 28px;
-    max-width: 560px;
+    width: 100%;
+    max-width: 600px;
   }
   .diagonal a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 148px;
-    padding: 15px 24px;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 15px 8px;
     border-radius: 16px;
     text-decoration: none;
     color: #2a1700;
